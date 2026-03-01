@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model enrollments {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  event_name String
+  email      String
+  created_at DateTime @default(dbgenerated("timezone('utc'::text, now())")) @db.Timestamptz(6)
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model events {
+  id          Int    @id @default(autoincrement())
+  name        String
+  venue       String
+  time        String
+  prize       String
+  description String
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model messages {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  player_name String
+  email       String
+  content     String
+  created_at  DateTime @default(dbgenerated("timezone('utc'::text, now())")) @db.Timestamptz(6)
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model rules {
+  id      Int    @id @default(autoincrement())
+  title   String
+  content String
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model timeline {
+  id          Int    @id @default(autoincrement())
+  title       String
+  date        String
+  venue       String
+  description String
+}
